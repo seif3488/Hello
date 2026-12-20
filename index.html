@@ -3,187 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello</title>
+  <title>A Gift For Waad</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; height: 100vh; background: #0a0a0a; color: #d0d0d0; font-family: Impact, 'Arial Black', sans-serif; overflow: hidden; }
-    .page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
-
-    .text3d {
-      margin: 0; text-align: center; color: #e6e6e6; letter-spacing: 2px;
-      text-shadow: 0 2px 0 #8a8a8a, 0 4px 0 #6a6a6a, 0 6px 0 #4a4a4a, 0 8px 0 #2e2e2e, 0 12px 12px rgba(0,0,0,0.8);
-    }
-
-    #first.hide { animation: vanish 0.6s ease-in forwards; pointer-events: none; }
-    @keyframes vanish { to { opacity: 0; transform: scale(1.4); } }
-    #first { animation: shake 0.5s ease-out 0.55s; will-change: transform; }
-    @keyframes shake {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-12px, 8px); }
-      30% { transform: translate(10px, -9px); }
-      45% { transform: translate(-8px, 6px); }
-      60% { transform: translate(6px, -5px); }
-      80% { transform: translate(-3px, 2px); }
-    }
-
-    #first h1 { font-size: 5rem; animation: slam 0.9s cubic-bezier(.6,0,.9,.5) both; will-change: transform, opacity; }
-    @keyframes slam {
-      0%   { opacity: 0; transform: perspective(700px) translateZ(700px) rotateX(50deg) scale(1.6); }
-      60%  { opacity: 1; transform: perspective(700px) translateZ(0) rotateX(0) scale(1); }
-      72%  { transform: perspective(700px) translateZ(-60px) scale(0.94); }
-      100% { transform: perspective(700px) translateZ(0) scale(1); }
-    }
-
-    #cracks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    #cracks path { fill: none; stroke: #bdbdbd; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
-                   vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
-                   animation: draw 0.35s ease-out forwards 0.55s; }
-    #cracks path:nth-child(even) { stroke: #7d7d7d; stroke-width: 1.2; animation-delay: 0.62s; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-
-    button, .btn {
-      font-family: sans-serif; font-size: 1.4rem; padding: 12px 32px; background: #2a2a2a; color: #e6e6e6;
-      border: 1px solid #666; border-radius: 10px; cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 0 #151515;
-    }
-    button:active, .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #151515; }
-    #btn { opacity: 0; animation: fadein 0.5s ease forwards 1.2s; position: relative; z-index: 2; }
-    @keyframes fadein { to { opacity: 1; } }
-
-    #second { opacity: 0; pointer-events: none; gap: 18px; }
-    #second.show { opacity: 1; pointer-events: auto; }
-    #second h2 { font-size: 2.4rem; opacity: 0; will-change: transform, opacity; }
-    #second.show h2 { animation: spin3d 1.2s cubic-bezier(.2,.7,.2,1) forwards; }
-    @keyframes spin3d {
-      0%   { opacity: 0; transform: perspective(700px) rotateY(-360deg) scale(0.3); }
-      30%  { opacity: 1; }
-      100% { opacity: 1; transform: perspective(700px) rotateY(0) scale(1); }
-    }
-
-    #game { width: 92%; max-width: 700px; height: auto; background: #111; border: 1px solid #444; border-radius: 10px; touch-action: none; opacity: 0; }
-    #second.show #game { animation: fadein 0.6s ease forwards 1.2s; }
-
-    #socials { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; opacity: 0; }
-    #socials .btn { font-size: 0.9rem; padding: 8px 12px; }
-    #second.show #socials { animation: fadein 0.6s ease forwards 1.5s; }
+    body { margin: 0; height: 100vh; background: #0a0a0a; color: #d0d0d0; font-family: Georgia, serif; overflow: hidden; }
+    .page { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; overflow-y: auto; }
+    .page.show { opacity: 1; pointer-events: auto; }
+    h1, h2 { margin: 0; color: #e6e6e6; text-shadow: 0 2px 0 #6a6a6a, 0 4px 0 #3a3a3a, 0 8px 10px rgba(0,0,0,0.8); }
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 2rem; }
+    p { margin: 0; color: #a8a8a8; font-size: 1.1rem; line-height: 1.6; max-width: 480px; }
+    button, input { font-family: sans-serif; font-size: 1.2rem; padding: 12px 28px; background: #2a2a2a; color: #e6e6e6; border: 1px solid #666; border-radius: 10px; box-shadow: 0 4px 0 #151515; }
+    button { cursor: pointer; }
+    button:active { transform: translateY(3px); box-shadow: 0 1px 0 #151515; }
+    input { background: #151515; box-shadow: none; text-align: center; }
+    #err { color: #8a8a8a; font-size: 0.95rem; min-height: 1.2em; font-family: sans-serif; }
+    .shake { animation: shake 0.4s; }
+    @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+    .row { display: flex; gap: 20px; align-items: center; justify-content: center; position: relative; height: 70px; width: 100%; }
+    #no { position: relative; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 420px; }
+    .ph { aspect-ratio: 1; background: #151515; border: 1px dashed #555; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-family: sans-serif; font-size: 0.9rem; }
+    .player { width: 100%; max-width: 360px; background: #151515; border: 1px solid #444; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .cover { width: 120px; height: 120px; margin: 0 auto; background: #222; border: 1px dashed #555; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #666; font-family: sans-serif; font-size: 0.8rem; }
+    .bar { height: 5px; background: #333; border-radius: 3px; overflow: hidden; }
+    #fill { height: 100%; width: 0; background: #bdbdbd; }
+    .time { display: flex; justify-content: space-between; font-family: sans-serif; font-size: 0.8rem; color: #888; }
   </style>
 </head>
 <body>
-  <div id="first" class="page">
-    <svg id="cracks" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path pathLength="1" d="M50 48 L44 38 L47 28 L40 18 L42 6 L40 0"/>
-      <path pathLength="1" d="M50 48 L58 40 L56 30 L64 22 L62 10 L66 0"/>
-      <path pathLength="1" d="M50 48 L62 50 L72 44 L82 48 L90 40 L100 42"/>
-      <path pathLength="1" d="M50 48 L40 54 L30 50 L20 58 L10 54 L0 58"/>
-      <path pathLength="1" d="M50 48 L54 60 L50 70 L58 80 L55 90 L60 100"/>
-      <path pathLength="1" d="M50 48 L44 62 L36 72 L38 84 L30 100"/>
-      <path pathLength="1" d="M47 28 L36 26 L28 30 L20 24"/>
-      <path pathLength="1" d="M72 44 L78 34 L88 30 L96 20"/>
-      <path pathLength="1" d="M30 50 L26 40 L16 36 L8 28"/>
-      <path pathLength="1" d="M58 80 L70 84 L80 80 L92 88"/>
-    </svg>
-    <h1 class="text3d">Hello</h1>
-    <button id="btn">Press here</button>
+
+  <div id="p1" class="page show">
+    <h1>A Special Gift<br>For You</h1>
+    <p>Private &amp; protected. Enter the secret date to open your gift.</p>
+    <input id="date" type="date">
+    <button id="unlock">Unlock Gift</button>
+    <div id="err"></div>
   </div>
 
-  <div id="second" class="page">
-    <h2 class="text3d">Welcome to<br>SEIF World</h2>
-    <canvas id="game" width="700" height="200"></canvas>
-    <div id="socials">
-      <a class="btn" href="https://www.instagram.com/seif.012" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn" href="https://twitter.com/seif.012" target="_blank" rel="noopener">Twitter</a>
-      <a class="btn" href="https://www.facebook.com/seif.012" target="_blank" rel="noopener">Facebook</a>
-      <a class="btn" href="https://www.tiktok.com/@seif.012" target="_blank" rel="noopener">TikTok</a>
+  <div id="p2" class="page">
+    <h2>Just a simple question</h2>
+    <h1>Will you forgive me?</h1>
+    <div class="row">
+      <button id="yes">Yes!</button>
+      <button id="no">No</button>
+    </div>
+    <div id="hint" style="min-height:1.2em"></div>
+  </div>
+
+  <div id="p3" class="page">
+    <h2>To my favorite person,</h2>
+    <p>Hey Waad, I just wanted to write this from the bottom of my heart. I promise to always stand by your side and be your safe place, no matter what happens.</p>
+    <p>You will always be my favorite person.<br>Forever yours,<br>Seif</p>
+    <button class="next" data-to="p4">Next</button>
+  </div>
+
+  <div id="p4" class="page">
+    <h2>Our Moments</h2>
+    <p>Every picture holds a feeling</p>
+    <div class="grid">
+      <div class="ph">Photo 1</div><div class="ph">Photo 2</div>
+      <div class="ph">Photo 3</div><div class="ph">Photo 4</div>
+    </div>
+    <button class="next" data-to="p5">Next</button>
+  </div>
+
+  <div id="p5" class="page">
+    <h2>Our Special Song<br>For You</h2>
+    <div class="player">
+      <div class="cover">Cover</div>
+      <div class="bar"><div id="fill"></div></div>
+      <div class="time"><span id="cur">0:00</span><span>2:37</span></div>
+      <button id="play">Play</button>
     </div>
   </div>
 
   <script>
-    var c = document.getElementById('game'), ctx = c.getContext('2d');
-    var W = 700, G = 160;
-    var dino, obs, speed, score, over, idx, dist, gap, frame, last, started = false, overAt = 0;
-    var pattern = [1, 2, 1, 1, 2, 1, 2, 1];
+    var SECRET = "2026-01-01";
+    function go(id) {
+      document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('show'); });
+      setTimeout(function () { document.getElementById(id).classList.add('show'); }, 600);
+    }
 
-    function reset() {
-      dino = { x: 50, y: G - 40, vy: 0, w: 34, h: 40 };
-      obs = []; speed = 280; score = 0; over = false; idx = 0; dist = 0; gap = 300; frame = 0;
-    }
-    function jump() {
-      if (over) { if (Date.now() - overAt > 400) reset(); return; }
-      if (dino.y >= G - dino.h - 1) dino.vy = -620;
-    }
-    function spawn() {
-      var n = pattern[idx % pattern.length]; idx++;
-      obs.push({ x: W + 20, n: n, w: n * 20, h: n === 2 ? 40 : 36 });
-    }
-    function update(dt) {
-      dino.vy += 1800 * dt;
-      dino.y += dino.vy * dt;
-      if (dino.y >= G - dino.h) { dino.y = G - dino.h; dino.vy = 0; }
-      speed = Math.min(520, speed + 6 * dt);
-      dist += speed * dt;
-      if (dist >= gap) { spawn(); dist = 0; gap = 300 + Math.random() * 180 + speed * 0.3; }
-      for (var i = obs.length - 1; i >= 0; i--) {
-        var o = obs[i];
-        o.x -= speed * dt;
-        if (o.x + o.w < -10) { obs.splice(i, 1); continue; }
-        var hit = dino.x + 4 < o.x + o.w - 2 && dino.x + dino.w - 4 > o.x + 2 &&
-                  dino.y + 4 < G && dino.y + dino.h - 2 > G - o.h;
-        if (hit) { over = true; overAt = Date.now(); }
+    document.getElementById('unlock').onclick = function () {
+      var v = document.getElementById('date').value;
+      if (v === SECRET) { go('p2'); }
+      else {
+        document.getElementById('err').textContent = 'Wrong date, try again';
+        var b = document.getElementById('unlock'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
       }
-      score += dt * 10;
-      frame += dt * 10;
+    };
+
+    var tries = 0, msgs = ['Are you sure?', 'Really?', 'Think again...', 'Just say yes!'];
+    var no = document.getElementById('no');
+    function dodge() {
+      tries++;
+      document.getElementById('hint').textContent = msgs[Math.min(tries - 1, msgs.length - 1)];
+      no.style.transform = 'translate(' + (Math.random() * 160 - 80) + 'px,' + (Math.random() * 80 - 40) + 'px)';
     }
-    function draw() {
-      ctx.clearRect(0, 0, W, 200);
-      ctx.fillStyle = '#555'; ctx.fillRect(0, G, W, 2);
-      var x = dino.x, y = dino.y, air = dino.y < G - dino.h - 1;
-      ctx.fillStyle = '#e0e0e0';
-      ctx.fillRect(x + 6, y + 10, 22, 18);
-      ctx.fillRect(x + 16, y, 18, 14);
-      ctx.fillRect(x, y + 14, 8, 6);
-      var a = air || Math.floor(frame) % 2 === 0;
-      ctx.fillRect(x + 10, y + 28, 6, a ? 12 : 8);
-      ctx.fillRect(x + 20, y + 28, 6, a ? 8 : 12);
-      ctx.fillStyle = '#111'; ctx.fillRect(x + 27, y + 3, 3, 3);
-      ctx.fillStyle = '#9a9a9a';
-      obs.forEach(function (o) {
-        for (var i = 0; i < o.n; i++) {
-          var bx = o.x + i * 20, top = G - o.h;
-          ctx.fillRect(bx + 6, top, 8, o.h);
-          ctx.fillRect(bx, top + 12, 4, 12); ctx.fillRect(bx, top + 12, 8, 4);
-          ctx.fillRect(bx + 16, top + 8, 4, 12); ctx.fillRect(bx + 12, top + 8, 8, 4);
-        }
-      });
-      ctx.fillStyle = '#bdbdbd'; ctx.font = '16px monospace'; ctx.textAlign = 'right';
-      ctx.fillText('Score ' + Math.floor(score), W - 12, 24);
-      if (over) {
-        ctx.textAlign = 'center'; ctx.font = '28px monospace'; ctx.fillStyle = '#e6e6e6';
-        ctx.fillText('Game Over', W / 2, 90);
-        ctx.font = '16px monospace'; ctx.fillText('Tap to restart', W / 2, 120);
-      }
-    }
-    function loop(t) {
-      var dt = Math.min(0.05, (t - last) / 1000); last = t;
-      if (!over) update(dt);
-      draw();
-      requestAnimationFrame(loop);
-    }
-    function startGame() {
-      if (started) return;
-      started = true; reset(); last = performance.now(); requestAnimationFrame(loop);
-    }
-    c.addEventListener('pointerdown', function (e) { e.preventDefault(); jump(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jump(); }
+    no.addEventListener('pointerenter', dodge);
+    no.addEventListener('click', dodge);
+    document.getElementById('yes').onclick = function () { go('p3'); };
+
+    document.querySelectorAll('.next').forEach(function (b) {
+      b.onclick = function () { go(b.dataset.to); };
     });
 
-    document.getElementById('btn').addEventListener('click', function () {
-      document.getElementById('first').classList.add('hide');
-      setTimeout(function () {
-        document.getElementById('second').classList.add('show');
-        startGame();
-      }, 600);
-    });
+    var playing = false, t = 0, timer;
+    document.getElementById('play').onclick = function () {
+      playing = !playing;
+      this.textContent = playing ? 'Pause' : 'Play';
+      clearInterval(timer);
+      if (playing) timer = setInterval(function () {
+        t = (t + 1) % 157;
+        document.getElementById('fill').style.width = (t / 157 * 100) + '%';
+        document.getElementById('cur').textContent = Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2);
+      }, 1000);
+    };
   </script>
 </body>
 </html>
